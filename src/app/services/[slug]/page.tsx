@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CheckCircle2, Phone, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { PrivatePayNote } from "@/components/PrivatePayNote";
 import { CTABanner } from "@/components/CTABanner";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
@@ -67,6 +68,9 @@ export default async function ServicePage({
 
       <section className="container-page grid gap-12 py-16 lg:grid-cols-[1fr_20rem]">
         <div>
+          <div className="mb-8">
+            <PrivatePayNote />
+          </div>
           <div className="relative mb-8 overflow-hidden rounded-3xl shadow-card">
             <div className="relative aspect-[16/7]">
               <Image

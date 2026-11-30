@@ -55,32 +55,32 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label className="label">Name *</label>
-          <input className="field" autoComplete="name" {...register("name")} />
+          <label className="label" htmlFor="contact-name">Name *</label>
+          <input id="contact-name" className="field" autoComplete="name" {...register("name")} />
           {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>}
         </div>
         <div>
-          <label className="label">Phone *</label>
-          <input className="field" type="tel" autoComplete="tel" {...register("phone")} />
+          <label className="label" htmlFor="contact-phone">Phone *</label>
+          <input id="contact-phone" className="field" type="tel" autoComplete="tel" {...register("phone")} />
           {errors.phone && <p className="mt-1 text-sm text-red-600">{errors.phone.message}</p>}
         </div>
       </div>
 
       <div>
-        <label className="label">Email *</label>
-        <input className="field" type="email" autoComplete="email" {...register("email")} />
+        <label className="label" htmlFor="contact-email">Email *</label>
+        <input id="contact-email" className="field" type="email" autoComplete="email" {...register("email")} />
         {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>}
       </div>
 
       <div>
-        <label className="label">Subject *</label>
-        <input className="field" {...register("subject")} />
+        <label className="label" htmlFor="contact-subject">Subject *</label>
+        <input id="contact-subject" className="field" {...register("subject")} />
         {errors.subject && <p className="mt-1 text-sm text-red-600">{errors.subject.message}</p>}
       </div>
 
       <div>
-        <label className="label">Message *</label>
-        <textarea className="field min-h-[130px] resize-y" {...register("message")} />
+        <label className="label" htmlFor="contact-message">Message *</label>
+        <textarea id="contact-message" className="field min-h-[130px] resize-y" {...register("message")} />
         {errors.message && <p className="mt-1 text-sm text-red-600">{errors.message.message}</p>}
       </div>
 

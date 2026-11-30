@@ -18,7 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/contact",
     "/book",
-    "/payment",
     "/privacy",
     "/terms",
     "/accessibility",

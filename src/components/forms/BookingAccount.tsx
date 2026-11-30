@@ -162,6 +162,7 @@ export function BookingAccount({
           onChange={(e) => setEmail(e.target.value)}
           className="field"
           placeholder="Email"
+          aria-label="Email"
           autoComplete="email"
         />
         <input
@@ -172,6 +173,7 @@ export function BookingAccount({
           onChange={(e) => setPassword(e.target.value)}
           className="field"
           placeholder="Password"
+          aria-label="Password"
           autoComplete={mode === "signin" ? "current-password" : "new-password"}
         />
 

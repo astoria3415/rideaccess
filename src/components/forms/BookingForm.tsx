@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { cloneElement, useId, useState, type ReactElement } from "react";
 import { CheckCircle2, Loader2, AlertCircle, Phone } from "lucide-react";
 import { bookingSchema, type BookingInput } from "@/lib/validations";
 import { services } from "@/lib/data/services";
@@ -253,15 +253,17 @@ function Field({
   label: string;
   error?: string;
   required?: boolean;
-  children: React.ReactNode;
+  children: ReactElement<{ id?: string; "aria-invalid"?: boolean }>;
 }) {
+  // Link the visible label to the control so screen readers (and form-filling agents) announce it.
+  const id = useId();
   return (
     <div>
-      <label className="label">
+      <label className="label" htmlFor={id}>
         {label}
         {required && <span className="text-red-500"> *</span>}
       </label>
-      {children}
+      {cloneElement(children, { id, "aria-invalid": !!error })}
       {error && <p className="mt-1 text-sm text-red-600">{error}</p>}
     </div>
   );

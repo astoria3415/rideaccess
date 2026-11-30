@@ -7,6 +7,8 @@ interface PageMetaInput {
   path?: string;
   keywords?: string[];
   image?: string;
+  /** Keep the page out of search results (it can still be crawled and its links followed). */
+  noindex?: boolean;
 }
 
 const baseKeywords = [
@@ -27,16 +29,18 @@ export function buildMetadata({
   path = "/",
   keywords = [],
   image = site.ogImage,
+  noindex = false,
 }: PageMetaInput): Metadata {
   const url = `${site.url}${path}`;
-  const fullTitle =
-    path === "/" ? `${title} | ${site.name}` : `${title} | ${site.name}`;
+  const fullTitle = `${title} | ${site.name}`;
 
   return {
-    title: fullTitle,
+    // absolute: the brand is already in fullTitle; the layout's "%s | Ride Access NYC" template would add it twice.
+    title: { absolute: fullTitle },
     description,
     keywords: [...baseKeywords, ...keywords],
     alternates: { canonical: url },
+    ...(noindex && { robots: { index: false, follow: true } }),
     openGraph: {
       type: "website",
       url,

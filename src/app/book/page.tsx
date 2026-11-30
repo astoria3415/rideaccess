@@ -1,5 +1,6 @@
 import { Phone, Clock, ShieldCheck, HeartHandshake } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { PrivatePayNote } from "@/components/PrivatePayNote";
 import { BookingForm } from "@/components/forms/BookingForm";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo";
@@ -26,7 +27,10 @@ export default function BookPage() {
       />
 
       <section className="container-page grid gap-10 py-16 lg:grid-cols-[1fr_22rem]">
-        <BookingForm />
+        <div className="space-y-6">
+          <PrivatePayNote />
+          <BookingForm />
+        </div>
 
         <aside className="space-y-6">
           <div className="card bg-primary text-white">

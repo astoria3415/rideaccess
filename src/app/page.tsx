@@ -17,6 +17,7 @@ import {
   Car,
 } from "lucide-react";
 import { site } from "@/lib/site";
+import { buildMetadata } from "@/lib/seo";
 import { services } from "@/lib/data/services";
 import { serviceAreas } from "@/lib/data/areas";
 import { faqs } from "@/lib/data/faq";
@@ -30,6 +31,11 @@ import { GoogleMap } from "@/components/GoogleMap";
 import { JsonLd } from "@/components/JsonLd";
 import { MobilityBadge } from "@/components/MobilityBadge";
 import { faqJsonLd } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: "Private Wheelchair Transportation Across NYC",
+  path: "/",
+});
 
 const trustItems = [
   { icon: BadgeCheck, label: "Licensed Drivers" },

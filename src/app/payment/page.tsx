@@ -9,6 +9,7 @@ export const metadata = buildMetadata({
   description:
     "Securely pay the quote for your Ride Access NYC trip. Cards, Apple Pay, and Google Pay accepted.",
   path: "/payment",
+  noindex: true, // a checkout step, not a search landing page
 });
 
 export default function PaymentPage() {

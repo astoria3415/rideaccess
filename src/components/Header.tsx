@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { services } from "@/lib/data/services";
 import { cn } from "@/lib/utils";
 import { MobilityBadge } from "@/components/MobilityBadge";
+import { PrivatePayNote } from "@/components/PrivatePayNote";
 
 const nav = [
   { label: "Home", href: "/" },
@@ -22,6 +23,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/90 backdrop-blur-md">
+      <PrivatePayNote variant="strip" />
       <div className="container-page flex h-20 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2" aria-label={site.name}>
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white">
